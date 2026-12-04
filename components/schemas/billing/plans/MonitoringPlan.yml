@@ -9,8 +9,9 @@ required:
   - price
   - monitors
   - metrics
+  - logs
   - events
-  - features
+  - endpoints
   - hidden
   - hubs
   - description
@@ -29,46 +30,68 @@ properties:
   price:
     $ref: ../BillingAmount.yml
   monitors:
+    description: The allowance for monitors under this plan.
     $ref: ../ResourceAllowance.yml
   metrics:
     type: object
-    description: Limits and retention for metrics collected under this plan.
+    description: Limits, retention and downsampling for metrics collected under this plan.
     required:
       - telemetry_granularity
       - custom
       - retention_period
       - downsample_period
+      - compute_origin
     properties:
       telemetry_granularity:
+        description: The interval between telemetry samples collected under this plan.
         $ref: ../../Duration.yml
       custom:
         type: boolean
         description: Whether custom metrics are supported.
       retention_period:
+        description: How long metrics are kept before they are deleted.
         $ref: ../../Duration.yml
       downsample_period:
+        description: The age at which metrics are downsampled. Downsampled metrics keep fewer data points, so aggregations over older data should expect gaps.
         $ref: ../../Duration.yml
+      compute_origin:
+        description: The allowance for metrics that originate from the hub's compute nodes.
+        $ref: ../ResourceAllowance.yml
+  logs:
+    type: object
+    description: Log features included with this plan.
+    required:
+      - analytics
+    properties:
+      analytics:
+        type: object
+        description: Log analytics settings for this plan.
+        required:
+          - enabled
+        properties:
+          enabled:
+            type: boolean
+            description: Whether log analytics is included.
   events:
     type: object
     description: Limits and retention for events collected under this plan.
     required:
       - custom
       - retention_period
+      - compute_origin
     properties:
       custom:
         type: boolean
         description: Whether custom events are supported.
       retention_period:
+        description: How long events are kept before they are deleted.
         $ref: ../../Duration.yml
-  features:
-    type: object
-    description: Features included with this plan.
-    required:
-      - endpoint_monitoring
-    properties:
-      endpoint_monitoring:
-        type: boolean
-        description: Whether endpoint monitoring is included.
+      compute_origin:
+        description: The allowance for events that originate from the hub's compute nodes.
+        $ref: ../ResourceAllowance.yml
+  endpoints:
+    description: The allowance for monitored endpoints under this plan.
+    $ref: ../ResourceAllowance.yml
   hidden:
     type: boolean
     description: Whether the plan is hidden from public plan listings.
