@@ -56,7 +56,16 @@ properties:
         $ref: ../../Duration.yml
       compute_origin:
         description: The allowance for metrics that originate from the hub's compute nodes.
-        $ref: ../ResourceAllowance.yml
+        allOf:
+          - $ref: ../ResourceAllowance.yml
+          - type: object
+            properties:
+              size:
+                description: The number of metrics in one block. When set, `included` and `additional` count blocks instead of individual metrics. For example, a size of 1,000,000 with 10 included allows 10 million metrics. When null, they count individual metrics.
+                oneOf:
+                  - type: integer
+                    minimum: 1
+                  - type: "null"
   logs:
     type: object
     description: Log features included with this plan.
@@ -88,7 +97,16 @@ properties:
         $ref: ../../Duration.yml
       compute_origin:
         description: The allowance for events that originate from the hub's compute nodes.
-        $ref: ../ResourceAllowance.yml
+        allOf:
+          - $ref: ../ResourceAllowance.yml
+          - type: object
+            properties:
+              size:
+                description: The number of events in one block. When set, `included` and `additional` count blocks instead of individual events. For example, a size of 1,000,000 with 10 included allows 10 million events. When null, they count individual events.
+                oneOf:
+                  - type: integer
+                    minimum: 1
+                  - type: "null"
   endpoints:
     description: The allowance for monitored endpoints under this plan.
     $ref: ../ResourceAllowance.yml
