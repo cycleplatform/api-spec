@@ -1,0 +1,51 @@
+title: MonitorGroupState
+description: >
+  The evaluation status of a single group within a monitor. A monitor is
+  evaluated once per value of its group dimension, so one monitor can be in
+  alarm for one environment and ok for another.
+type: object
+required:
+  - id
+  - hub_id
+  - monitor_id
+  - key
+  - dimension
+  - value
+  - status
+  - since
+properties:
+  id:
+    $ref: "../../ID.yml"
+  hub_id:
+    $ref: "../../HubID.yml"
+  monitor_id:
+    description: The ID of the monitor this group belongs to.
+    $ref: "../../ID.yml"
+  key:
+    type: string
+    description: Identifies a unique group within the hub, for example `env:<id>`.
+  dimension:
+    $ref: "./MonitorGroupDimension.yml"
+  value:
+    type: string
+    description: The value of the dimension that this group covers, such as an environment ID.
+  status:
+    type: string
+    enum:
+      - ok
+      - no-data
+      - alarm
+    description: >
+      The current evaluation status of the group.
+        - `ok` - the group is evaluating and its rules are not triggered.
+        - `no-data` - the group has not received enough data to evaluate.
+        - `alarm` - the rules have triggered and the group is in an alarm state.
+  since:
+    description: The timestamp of when the group entered its current status.
+    $ref: "../../DateTime.yml"
+  last_alarm:
+    description: The timestamp of the most recent alarm for this group.
+    $ref: "../../DateTime.yml"
+  last_seen:
+    description: The timestamp of the most recent data seen for this group.
+    $ref: "../../DateTime.yml"

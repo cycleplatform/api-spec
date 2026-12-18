@@ -1,0 +1,21 @@
+title: MonitorIntegrationAction
+description: >
+  A monitor action that references an integration.
+type: object
+required:
+  - type
+  - details
+properties:
+  type:
+    type: string
+    enum:
+      - integration
+    description: Identifies this as an integration action.
+  details:
+    type: object
+    required:
+      - integration_id
+    properties:
+      integration_id:
+        description: The ID of the integration.
+        $ref: "../../../ID.yml"

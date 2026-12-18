@@ -96,20 +96,7 @@ post:
                 - type: "null"
               description: A slug for the monitor. Generated from the name when omitted or empty.
             scope:
-              type: object
-              description: What this monitor observes. Either global or scoped to specific clusters.
-              required:
-                - global
-                - clusters
-              properties:
-                global:
-                  type: boolean
-                  description: When true, the monitor observes all clusters within the hub.
-                clusters:
-                  type: array
-                  description: Cluster identifiers this monitor is scoped to. Ignored when global is true.
-                  items:
-                    $ref: ../../../../components/schemas/Identifier.yml
+              $ref: ../../../../components/schemas/monitoring/monitors/MonitorScope.yml
             config:
               $ref: ../../../../components/schemas/monitoring/monitors/MonitorConfig.yml
   responses:

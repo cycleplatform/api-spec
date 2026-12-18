@@ -2,15 +2,14 @@ title: Monitor
 description: >
   A user-defined monitor that watches conditions on the platform and raises alarms
   when configured rules trigger. Monitors have a scope that determines what they
-  observe (globally or against specific clusters) and a configuration that
-  defines their evaluation logic.
+  observe (globally or against specific clusters and environments) and a
+  configuration that defines their evaluation logic.
 type: object
 required:
   - id
   - hub_id
   - identifier
   - creator
-  - status
   - name
   - description
   - scope
@@ -29,17 +28,6 @@ properties:
   creator:
     $ref: "../../common/UserScope.yml"
     description: The user or entity that created this monitor.
-  status:
-    type: string
-    enum:
-      - ok
-      - no-data
-      - alarm
-    description: >
-      The current evaluation status of the monitor.
-        - `ok` - the monitor is evaluating and its rules are not triggered.
-        - `no-data` - the monitor has not received enough data to evaluate.
-        - `alarm` - the monitor's rules have triggered and the monitor is in an alarm state.
   name:
     type: string
     description: A human-readable name for this monitor.
@@ -47,20 +35,7 @@ properties:
     type: string
     description: A longer description of what this monitor observes and why.
   scope:
-    type: object
-    description: What this monitor observes. Either global or scoped to specific clusters.
-    required:
-      - global
-      - clusters
-    properties:
-      global:
-        type: boolean
-        description: When true, the monitor observes all clusters within the hub.
-      clusters:
-        type: array
-        description: Cluster identifiers this monitor is scoped to. Ignored when global is true.
-        items:
-          $ref: "../../Identifier.yml"
+    $ref: "./MonitorScope.yml"
   config:
     $ref: "./MonitorConfig.yml"
     description: The evaluation configuration for this monitor.
