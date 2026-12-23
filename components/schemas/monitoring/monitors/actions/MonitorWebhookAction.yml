@@ -1,0 +1,21 @@
+title: MonitorWebhookAction
+description: >
+  A monitor action of type webhook.
+type: object
+required:
+  - type
+  - details
+properties:
+  type:
+    type: string
+    enum:
+      - webhook
+    description: Identifies this as a webhook action.
+  details:
+    type: object
+    required:
+      - url
+    properties:
+      url:
+        description: The webhook URL.
+        $ref: "../../../WebhookURL.yml"

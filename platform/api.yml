@@ -691,6 +691,8 @@ paths:
     $ref: paths/monitoring/monitors/monitor.yml
   "/v1/monitoring/monitors/{id}/tasks":
     $ref: paths/monitoring/monitors/tasks.yml
+  "/v1/monitoring/monitors/{id}/groups":
+    $ref: paths/monitoring/monitors/groups.yml
   ## Action Groups
   "/v1/monitoring/monitors/action-groups":
     $ref: paths/monitoring/monitors/action-groups/action-groups.yml
@@ -804,6 +806,10 @@ components:
     # This is a webhook only type for now, but we want it included in the output.
     ServerTelemetrySnapshot:
       $ref: ../components/schemas/infrastructure/servers/telemetry/snapshot/ServerTelemetrySnapshot.yml
+    MonitorGroupState:
+      $ref: ../components/schemas/monitoring/monitors/MonitorGroupState.yml
+    MonitorMetricTarget:
+      $ref: ../components/schemas/monitoring/monitors/rules/MonitorMetricTarget.yml
 
 webhooks:
   environmentMetricsPush:

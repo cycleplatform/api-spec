@@ -7,6 +7,7 @@ type: object
 required:
   - window
   - cool_down
+  - group_by
   - rule_set
   - actions
 properties:
@@ -16,6 +17,8 @@ properties:
   cool_down:
     description: The minimum time between successive alarms. Suppresses re-triggering while an alarm state persists.
     $ref: "../../Duration.yml"
+  group_by:
+    $ref: "./MonitorGroupDimension.yml"
   rule_set:
     $ref: "./rules/MonitorRuleSet.yml"
   actions:

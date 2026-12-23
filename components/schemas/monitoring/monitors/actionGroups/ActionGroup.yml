@@ -36,7 +36,7 @@ properties:
     type: array
     description: The actions run when this group is triggered.
     items:
-      $ref: "../MonitorAction.yml"
+      $ref: "./ActionGroupAction.yml"
   state:
     title: ActionGroupStateInfo
     type: object

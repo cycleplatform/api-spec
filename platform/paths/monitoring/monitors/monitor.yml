@@ -77,20 +77,7 @@ patch:
               type: string
               description: A longer description of what this monitor observes and why.
             scope:
-              type: object
-              description: What this monitor observes.
-              required:
-                - global
-                - clusters
-              properties:
-                global:
-                  type: boolean
-                  description: When true, the monitor observes all clusters within the hub.
-                clusters:
-                  type: array
-                  description: Cluster identifiers this monitor is scoped to. Ignored when global is true.
-                  items:
-                    $ref: ../../../../components/schemas/Identifier.yml
+              $ref: ../../../../components/schemas/monitoring/monitors/MonitorScope.yml
   responses:
     200:
       description: Returns the updated Monitor.

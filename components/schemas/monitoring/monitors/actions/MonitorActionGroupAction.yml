@@ -1,0 +1,21 @@
+title: MonitorActionGroupAction
+description: >
+  A monitor action that references an action group.
+type: object
+required:
+  - type
+  - details
+properties:
+  type:
+    type: string
+    enum:
+      - action-group
+    description: Identifies this as an action group action.
+  details:
+    type: object
+    required:
+      - id
+    properties:
+      id:
+        description: The ID of the action group.
+        $ref: "../../../ID.yml"

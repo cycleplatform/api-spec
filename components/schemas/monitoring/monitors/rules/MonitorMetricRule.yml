@@ -21,7 +21,7 @@ properties:
     properties:
       target:
         $ref: ./MonitorRuleTarget.yml
-        description: The metric target to evaluate.
+        description: The metric target to evaluate. `MonitorMetricTarget` lists the metrics provided by the platform.
       aggregation:
         type: string
         enum:
