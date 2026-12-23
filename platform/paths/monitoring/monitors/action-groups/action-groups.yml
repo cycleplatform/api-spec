@@ -94,7 +94,7 @@ post:
               type: array
               description: The actions run when this group is triggered.
               items:
-                $ref: ../../../../../components/schemas/monitoring/monitors/MonitorAction.yml
+                $ref: ../../../../../components/schemas/monitoring/monitors/actionGroups/ActionGroupAction.yml
   responses:
     201:
       description: Returns an Action Group.

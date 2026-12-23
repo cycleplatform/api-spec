@@ -28,7 +28,12 @@ properties:
     $ref: "./MonitorGroupDimension.yml"
   value:
     type: string
-    description: The value of the dimension that this group covers, such as an environment ID.
+    description: >
+      The value of the dimension that this group covers.
+        - `hub` - the hub ID.
+        - `cluster` - the cluster identifier.
+        - `environment` - the environment ID.
+        - `component` - the component ID.
   status:
     type: string
     enum:

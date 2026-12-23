@@ -77,3 +77,4 @@ enum:
   - infrastructure.server.checkin.resumed
   - infrastructure.server.power.reboot
   - infrastructure.server.neighbor.incompatible
+  - monitoring.monitor.alert

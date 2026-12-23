@@ -18,6 +18,8 @@ properties:
     properties:
       addresses:
         type: array
-        description: A list of email addresses.
+        description: The email addresses to send to. Between 1 and 5 addresses.
+        minItems: 1
+        maxItems: 5
         items:
           type: string
