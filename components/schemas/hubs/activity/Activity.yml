@@ -376,6 +376,8 @@ properties:
       - virtual-machine.start
       - virtual-machine.task.stop
       - virtual-machine.stop
+      - virtual-machine.task.restart
+      - virtual-machine.restart
       - virtual-machine.reconfigure
       - virtual-machine.task.reconfigure
       - virtual-machine.update
