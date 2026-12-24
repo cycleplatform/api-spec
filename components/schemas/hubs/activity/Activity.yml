@@ -325,6 +325,7 @@ properties:
       - infrastructure.server.evacuation.reset
       - infrastructure.server.task.evacuation.reset
       - infrastructure.server.power-off
+      - infrastructure.server.rebooting
       - infrastructure.server.auth.reset
       - infrastructure.server.ipsec.keys.roll
 
