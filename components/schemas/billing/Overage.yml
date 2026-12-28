@@ -84,3 +84,39 @@ properties:
       cost:
         type: integer
         description: The total cost of the monitor overage in mills.
+  events:
+    type: object
+    description: Overage related to events stored beyond the monitoring plan's included events.
+    required:
+      - stored
+      - cost
+    properties:
+      stored:
+        type: integer
+        description: The amount stored beyond the included amount. Counted in blocks when `size` is set, otherwise in individual events.
+      cost:
+        type: integer
+        description: The total cost of the events overage in mills.
+      size:
+        description: The number of events in one block, from the monitoring plan. Null when events are billed individually.
+        oneOf:
+          - type: integer
+          - type: "null"
+  metrics:
+    type: object
+    description: Overage related to metrics stored beyond the monitoring plan's included metrics.
+    required:
+      - stored
+      - cost
+    properties:
+      stored:
+        type: integer
+        description: The amount stored beyond the included amount. Counted in blocks when `size` is set, otherwise in individual metrics.
+      cost:
+        type: integer
+        description: The total cost of the metrics overage in mills.
+      size:
+        description: The number of metrics in one block, from the monitoring plan. Null when metrics are billed individually.
+        oneOf:
+          - type: integer
+          - type: "null"

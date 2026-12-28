@@ -130,3 +130,17 @@ properties:
         type:
           - string
           - "null"
+      environment_id:
+        description: The environment associated with this metric, if any.
+        oneOf:
+          - $ref: ../../ID.yml
+          - type: "null"
+      custom:
+        description: Whether this is a custom metric submitted by the hub.
+        type: boolean
+      day_bucket:
+        description: The UTC day this metric belongs to.
+        $ref: ../../DateTime.yml
+      quarter_hour_bucket:
+        description: The quarter of the hour this metric belongs to.
+        type: integer
