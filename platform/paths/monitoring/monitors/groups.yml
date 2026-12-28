@@ -1,0 +1,53 @@
+get:
+  operationId: "getMonitorGroups"
+  summary: List Monitor Groups
+  description: |
+    Lists the current state of each group the monitor is evaluating, sorted by key.
+
+    A monitor is evaluated once per value of its `group_by` dimension, so one monitor can be in alarm for one group and ok for another.
+
+    Requires the `monitoring-monitors-view` capability.
+  tags:
+    - Monitoring
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: The ID of the monitor.
+      schema:
+        type: string
+        pattern: "^[a-f0-9]{24}$"
+    - name: filter
+      in: query
+      style: deepObject
+      required: false
+      description: |
+        ## Filter Field
+        The filter field is a key-value object, where the key is what you would like to filter, and the value is the value you're filtering for.
+      schema:
+        type: object
+        properties:
+          status:
+            type: string
+            enum:
+              - ok
+              - no-data
+              - alarm
+            description: |
+              `filter[status]=value` List only the groups currently in this status.
+  responses:
+    200:
+      description: Returns a list of Monitor Group States.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: ../../../../components/schemas/monitoring/monitors/MonitorGroupState.yml
+    default:
+      $ref: ../../../../components/responses/errors/DefaultError.yml

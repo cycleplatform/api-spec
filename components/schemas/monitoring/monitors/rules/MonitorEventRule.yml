@@ -27,11 +27,25 @@ properties:
       priority:
         oneOf:
           - type: string
+            enum:
+              - critical
+              - high
+              - medium
+              - normal
+              - low
           - type: "null"
         description: The event priority to match on. Null disables this filter.
       type:
         oneOf:
           - type: string
+            enum:
+              - info
+              - warning
+              - error
+              - success
+              - alert
+              - notice
+              - audit
           - type: "null"
         description: The event type to match on. Null disables this filter.
       occurrences:

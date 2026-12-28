@@ -1,0 +1,16 @@
+title: ActionGroupAction
+type: object
+description: >
+  An action that runs as part of an action group. The type discriminates what
+  runs; details carries the type-specific configuration. An action group cannot
+  contain another action group.
+discriminator:
+  propertyName: type
+  mapping:
+    email: ../actions/MonitorEmailAction.yml
+    webhook: ../actions/MonitorWebhookAction.yml
+    integration: ../actions/MonitorIntegrationAction.yml
+oneOf:
+  - $ref: ../actions/MonitorEmailAction.yml
+  - $ref: ../actions/MonitorWebhookAction.yml
+  - $ref: ../actions/MonitorIntegrationAction.yml

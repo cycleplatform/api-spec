@@ -1,0 +1,23 @@
+title: MonitorScope
+description: >
+  What a monitor observes. Either global, or limited to specific clusters and
+  environments.
+type: object
+required:
+  - global
+  - clusters
+  - environments
+properties:
+  global:
+    type: boolean
+    description: When true, the monitor observes all clusters within the hub.
+  clusters:
+    type: array
+    description: Cluster identifiers this monitor is scoped to. Ignored when global is true.
+    items:
+      $ref: "../../Identifier.yml"
+  environments:
+    type: array
+    description: IDs of the environments this monitor is scoped to.
+    items:
+      $ref: "../../ID.yml"

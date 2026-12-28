@@ -1,0 +1,14 @@
+title: MonitorGroupDimension
+description: >
+  The dimension a monitor groups its evaluation by. Each group is evaluated and
+  alarms on its own.
+    - `hub` - one group for the whole hub.
+    - `cluster` - one group per cluster.
+    - `environment` - one group per environment.
+    - `component` - one group per component.
+type: string
+enum:
+  - hub
+  - cluster
+  - environment
+  - component

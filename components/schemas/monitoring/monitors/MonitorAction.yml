@@ -1,15 +1,17 @@
 title: MonitorAction
+type: object
 description: >
   An action taken when a monitor's rule set matches. The type discriminates
   what runs; details carries the type-specific configuration.
-type: object
-required:
-  - type
-  - details
-properties:
-  type:
-    type: string
-    description: The kind of action to take. Determines the shape of the details object.
-  details:
-    description: Type-specific configuration for the action.
-    additionalProperties: true
+discriminator:
+  propertyName: type
+  mapping:
+    action-group: ./actions/MonitorActionGroupAction.yml
+    email: ./actions/MonitorEmailAction.yml
+    webhook: ./actions/MonitorWebhookAction.yml
+    integration: ./actions/MonitorIntegrationAction.yml
+oneOf:
+  - $ref: ./actions/MonitorActionGroupAction.yml
+  - $ref: ./actions/MonitorEmailAction.yml
+  - $ref: ./actions/MonitorWebhookAction.yml
+  - $ref: ./actions/MonitorIntegrationAction.yml

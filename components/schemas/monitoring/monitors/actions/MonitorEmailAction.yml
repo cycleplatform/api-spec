@@ -1,0 +1,25 @@
+title: MonitorEmailAction
+description: >
+  A monitor action of type email.
+type: object
+required:
+  - type
+  - details
+properties:
+  type:
+    type: string
+    enum:
+      - email
+    description: Identifies this as an email action.
+  details:
+    type: object
+    required:
+      - addresses
+    properties:
+      addresses:
+        type: array
+        description: The email addresses to send to. Between 1 and 5 addresses.
+        minItems: 1
+        maxItems: 5
+        items:
+          type: string
