@@ -2,6 +2,17 @@ title: StackSpecContainerConfigRuntime
 description: Configuration options related to how the container behaves while it is running (environment variables, command overrides, kernel capabilities, etc. )
 type: object
 properties:
+  isolation:
+    description: |
+      The isolation mode the container runs under. If not set, the platform default is used.
+      - `standard`: The default container runtime.
+      - `hardened-gvisor`: Runs the container inside a gVisor sandbox for stronger isolation from the host.
+    oneOf:
+      - type: string
+        enum:
+          - standard
+          - hardened-gvisor
+      - $ref: StackVariable.yml
   workdir:
     description: The working directory to execute the command in.
     oneOf:

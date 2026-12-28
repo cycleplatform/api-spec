@@ -4,6 +4,17 @@ description: Runtime configurations for a given container.
 required:
   - privileged
 properties:
+  isolation:
+    description: |
+      The isolation mode the container runs under. If not set, the platform default is used.
+      - `standard`: The default container runtime.
+      - `hardened-gvisor`: Runs the container inside a gVisor sandbox for stronger isolation from the host.
+    oneOf:
+      - type: string
+        enum:
+          - standard
+          - hardened-gvisor
+      - type: "null"
   command:
     description: A command that will be run in place of the images defined startup command.
     oneOf:
