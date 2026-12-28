@@ -1,0 +1,25 @@
+title: ApiKeySecurity
+type: object
+description: Restrictions on when and from where an API key can be used.
+required:
+  - time_range
+  - ips
+  - expires
+properties:
+  time_range:
+    description: A daily window of time during which this API key can be used. If null, the key can be used at any time.
+    anyOf:
+      - $ref: ../DailyTimeRange.yml
+      - type: "null"
+  ips:
+    type:
+      - array
+      - "null"
+    description: A list of CIDRs (IP addresses or ranges) this API key can make calls from. If null or empty, calls are allowed from any IP.
+    items:
+      $ref: ../Cidr.yml
+  expires:
+    description: The timestamp after which this API key can no longer be used. If null, the key does not expire.
+    anyOf:
+      - $ref: ../DateTime.yml
+      - type: "null"

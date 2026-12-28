@@ -9,7 +9,7 @@ required:
   - secret
   - role_id
   - hint
-  - ips
+  - security
   - state
   - events
 properties:
@@ -30,13 +30,8 @@ properties:
     description: The first few characters of the API key, for identification.
   role_id:
     $ref: ../ID.yml
-  ips:
-    type:
-      - array
-      - "null"
-    description: An array of IP's this API key can make calls from.
-    items:
-      type: string
+  security:
+    $ref: ./ApiKeySecurity.yml
   state:
     $ref: ./ApiKeyState.yml
   events:
@@ -56,4 +51,7 @@ properties:
         $ref: ../DateTime.yml
       deleted:
         description: The timestamp of when the API key was deleted.
+        $ref: ../DateTime.yml
+      last_used:
+        description: The timestamp of when the API key was last used to make a request.
         $ref: ../DateTime.yml
