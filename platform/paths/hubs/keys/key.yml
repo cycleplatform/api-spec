@@ -66,13 +66,8 @@ patch:
             role_id:
               $ref: ../../../../components/schemas/ID.yml
               description: The ID of the role this API Key is a member of.
-            ips:
-              type:
-                - array
-                - "null"
-              description: An array of approved IPs from which this API Key can be used.
-              items:
-                type: string
+            security:
+              $ref: ../../../../components/schemas/hubs/ApiKeySecurity.yml
   responses:
     default:
       $ref: ../../../../components/responses/errors/DefaultError.yml

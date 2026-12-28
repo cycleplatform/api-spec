@@ -1,0 +1,21 @@
+title: DailyTimeRange
+type: object
+description: A window of time that repeats every day, from `start` to `end` in the given timezone.
+required:
+  - start
+  - end
+  - timezone
+properties:
+  start:
+    type: integer
+    description: The start of the window, in minutes since midnight (e.g. 360 = 6:00 AM).
+    minimum: 0
+    maximum: 1440
+  end:
+    type: integer
+    description: The end of the window, in minutes since midnight (e.g. 1320 = 10:00 PM).
+    minimum: 0
+    maximum: 1440
+  timezone:
+    type: string
+    description: The IANA timezone name the window is evaluated in (e.g. `America/Los_Angeles`). An empty string means UTC.
