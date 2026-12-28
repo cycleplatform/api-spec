@@ -2,11 +2,11 @@ title: ApiKeySecurity
 type: object
 description: Restrictions on when and from where an API key can be used.
 required:
-  - time_range
+  - daily_time_range
   - ips
   - expires
 properties:
-  time_range:
+  daily_time_range:
     description: A daily window of time during which this API key can be used. If null, the key can be used at any time.
     anyOf:
       - $ref: ../DailyTimeRange.yml
